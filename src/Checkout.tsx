@@ -3,6 +3,8 @@ import BrandLogo from './BrandLogo'
 import GuideCover from './GuideCover'
 
 export const checkoutPath = '/checkout'
+export const checkoutHref = `${import.meta.env.BASE_URL}checkout`
+export const guideHref = import.meta.env.BASE_URL
 export const offerPrice = 199
 const amount = `₹${offerPrice.toFixed(2)}`
 const fields = [
@@ -61,12 +63,12 @@ export default function Checkout() {
   return <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,#e6eeff,transparent_60%),linear-gradient(#f7faff,#f2f6fd)] font-inter text-[#0d2243]">
     <header className="border-b border-[#dbe5f3] bg-white">
       <div className="mx-auto flex min-h-[74px] max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-8">
-        <a href="/" aria-label="Pro Tools Kit home" className="flex min-h-11 items-center rounded-md"><BrandLogo className="h-auto w-[124px] sm:w-[148px]" /></a>
+        <a href={guideHref} aria-label="Pro Tools Kit home" className="flex min-h-11 items-center rounded-md"><BrandLogo className="h-auto w-[124px] sm:w-[148px]" /></a>
         <span className="flex items-center gap-2 rounded-full border border-[#dbe6f9] bg-[#f2f7ff] px-3 py-2 text-xs font-semibold text-[#174286] sm:text-sm"><Icon type="lock" className="size-4 shrink-0" />Checkout preview</span>
       </div>
     </header>
     <main className="mx-auto max-w-[1180px] px-4 pt-4 pb-10 sm:px-8 sm:pt-6 sm:pb-14">
-      <a href="/" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-[#204879] hover:underline"><Icon type="back" className="size-4" />Back to the guide</a>
+      <a href={guideHref} className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-[#204879] hover:underline"><Icon type="back" className="size-4" />Back to the guide</a>
       <div className="mt-3 mb-6 sm:mt-4 sm:mb-8">
         <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[.18em] text-[#234e91] uppercase"><span className="h-px w-6 bg-[#b07815]" />Pro Tools Kit</p>
         <h1 className="font-sans text-[clamp(34px,5vw,56px)] leading-[1.06] font-bold tracking-[-.05em]">Checkout</h1>

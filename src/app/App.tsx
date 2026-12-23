@@ -38,6 +38,9 @@ function LandingPage() {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, '')
+  const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '')
+  const path = window.location.pathname
+    .replace(basePath, '')
+    .replace(/\/+$/, '') || '/'
   return path === checkoutPath ? <Checkout /> : <LandingPage />
 }

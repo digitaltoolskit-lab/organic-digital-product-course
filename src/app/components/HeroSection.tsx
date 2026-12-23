@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { books } from '../../reference-data'
-import { checkoutPath } from '../../Checkout'
+import { checkoutHref } from '../../Checkout'
 import GuideCover from '../../GuideCover'
 import { price } from '../utils'
 import Arrow from './Arrow'
@@ -72,7 +72,7 @@ export default function HeroSection() {
       </dl>
     </div>
     <div className="mx-auto max-w-[760px] px-[18px] pt-1 pb-[38px] text-center sm:pb-[46px]">
-      <a href={checkoutPath} className="mx-auto flex max-w-[520px] items-center justify-between gap-4 rounded-[22px] bg-[#4cbb17] py-2.5 pr-2.5 pl-[22px] text-left text-[#102b07] shadow-[0_18px_50px_#4cbb1773,0_0_70px_#4cbb1747] transition-transform hover:-translate-y-1 sm:py-3 sm:pr-3 sm:pl-[34px]">
+      <a href={checkoutHref} className="mx-auto flex max-w-[520px] items-center justify-between gap-4 rounded-[22px] bg-[#4cbb17] py-2.5 pr-2.5 pl-[22px] text-left text-[#102b07] shadow-[0_18px_50px_#4cbb1773,0_0_70px_#4cbb1747] transition-transform hover:-translate-y-1 sm:py-3 sm:pr-3 sm:pl-[34px]">
         <span><span className="block text-xs font-bold tracking-[.16em] uppercase">One-time payment</span><span className="block text-[clamp(22px,2.6vw,29px)] leading-[1.15] font-extrabold">Buy Now — {price}</span></span><span className="grid size-[50px] flex-none place-items-center rounded-2xl bg-[#0f2a07] text-[#6fd23a] sm:size-[58px]"><Arrow /></span>
       </a>
       <p className="mt-4 text-sm text-[#4a6140]">Digital bundle · Preview checkout</p>
