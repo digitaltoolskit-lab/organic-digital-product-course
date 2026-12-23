@@ -1,0 +1,10 @@
+{
+  "description": "Explore a digital product selling guide with ebook bundles, testimonials, FAQs, and a low-cost offer to help aspiring sellers grow organically without paid ads.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
