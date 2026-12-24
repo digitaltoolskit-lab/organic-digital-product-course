@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { books } from '../../reference-data'
 import { checkoutHref } from '../../Checkout'
-import GuideCover from '../../GuideCover'
 import { price } from '../utils'
 import Arrow from './Arrow'
 
@@ -32,11 +31,56 @@ const coverFilesByBook = [
 const stats = [['20', 'Ebooks'], ['2', 'Languages: English + Hinglish'], ['1,000+', 'Content ideas'], ['30', 'Extra Premium Bonuses']]
 
 function BundleOverview() {
-  return <div className="order-4 mx-auto mt-1.5 mb-[22px] w-full max-w-[640px] overflow-hidden rounded-[20px] border border-blue-900 bg-[radial-gradient(ellipse_at_top_right,#2856a0,#091b35_75%)] px-5 py-7 text-white shadow-[0_22px_50px_#0f203533] sm:px-8 md:col-start-2 md:row-start-1 md:row-span-4 md:my-auto">
-    <p className="text-xs font-bold tracking-[.18em] text-[#ffe3a4] uppercase">Pro Tools Kit · 2026–27</p>
-    <div className="my-5 flex items-center gap-5 sm:gap-7"><GuideCover title="The A to Z Blueprint" number={1} className="w-[72px] shrink-0 -rotate-6 text-[9px] shadow-xl sm:w-[108px] sm:text-xs" /><h2 className="text-[clamp(22px,3vw,38px)] leading-tight font-bold">Digital Product Selling Master Guide</h2></div>
-    <p className="text-sm text-blue-100">20 ebooks and 30 bonuses, from choosing your first product to building an organic sales system.</p>
-    <a href="#bundle" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-white underline underline-offset-4">Explore the bundle <Arrow /></a>
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [hasStarted, setHasStarted] = useState(false)
+
+  const startWithSound = async () => {
+    const video = videoRef.current
+    if (!video) return
+
+    video.muted = false
+    video.volume = 1
+    try {
+      await video.play()
+      setHasStarted(true)
+    } catch {
+      video.muted = true
+      await video.play().catch(() => undefined)
+    }
+  }
+
+  return <div className="order-4 mx-auto mt-1.5 mb-[22px] w-full max-w-[640px] overflow-hidden rounded-[20px] border border-blue-900 bg-[#091b35] p-2 text-white shadow-[0_22px_50px_#0f203533] md:col-start-2 md:row-start-1 md:row-span-4 md:my-auto">
+    <div className="relative overflow-hidden rounded-[14px] bg-black">
+      <video
+        ref={videoRef}
+        className="block aspect-video w-full object-contain will-change-transform [transform:translateZ(0)]"
+        src={`${import.meta.env.BASE_URL}ProToolsKit_Sales_Video_v2.mp4`}
+        poster={`${import.meta.env.BASE_URL}ProToolsKit_Video_Cover.png`}
+        controls
+        loop
+        playsInline
+        preload="auto"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
+        disableRemotePlayback
+        onContextMenu={event => event.preventDefault()}
+        onDragStart={event => event.preventDefault()}
+        onPlay={() => setHasStarted(true)}
+        aria-label="Pro Tools Kit sales video"
+      >
+        Your browser does not support HTML5 video.
+      </video>
+      {!hasStarted && <button
+        type="button"
+        onClick={startWithSound}
+        className="absolute inset-0 m-auto flex h-fit max-w-[calc(100%-32px)] items-center gap-2 rounded-xl border border-white/50 bg-[#0b1524]/92 px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_18px_45px_#000b] backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:bg-[#102b5a] focus-visible:outline-white sm:text-sm"
+      >
+        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-[#4cbb17] text-base shadow-[0_0_22px_#4cbb1775]">🔊</span>
+        <span className="text-left leading-tight">Sound On Karke<br />Dekhein</span>
+      </button>}
+    </div>
+    <p className="px-2 pt-2 pb-1 text-center text-xs font-medium text-blue-100 sm:text-[13px]">3:11 min · Organic selling ka poora system samjhein</p>
+    <a href="#bundle" className="flex min-h-11 items-center justify-between px-3 py-2 text-sm font-semibold text-white sm:px-4">Explore the full bundle <Arrow /></a>
   </div>
 }
 
@@ -48,8 +92,8 @@ function CoverRows() {
     <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="relative z-10 min-h-11 px-3 text-sm font-semibold text-[#356728] underline sm:sr-only sm:focus:not-sr-only">{paused ? 'Play cover rows' : 'Pause cover rows'}</button>
     <div className="relative pt-3 sm:pt-6 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-2 before:w-10 before:bg-linear-to-r before:from-[#f3faee] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-2 after:w-10 after:bg-linear-to-l after:from-[#f3faee] sm:before:w-[90px] sm:after:w-[90px]">
       <div className="-rotate-[1deg] sm:-rotate-[2.5deg]">
-        {coverRows.map((row, index) => <div key={index} className={`flex w-max py-[9px] ${index ? 'motion-safe:animate-[cover-scroll-right_88s_linear_infinite]' : 'motion-safe:animate-[cover-scroll-left_80s_linear_infinite]'} group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]`} style={paused ? { animationPlayState: 'paused' } : undefined}>
-          {[0, 1].map(copy => <div key={copy} aria-hidden="true" className="flex gap-[18px] pr-[18px]">{row.map(id => <img key={id} src={coverImages[coverFilesByBook[id - 1]]} alt="" loading="lazy" decoding="async" className="aspect-[5/7] w-[108px] flex-none rounded-[6px] bg-white object-contain shadow-[0_12px_24px_#152c4b55] sm:w-[144px]" />)}</div>)}
+        {coverRows.map((row, index) => <div key={index} className={`flex w-max py-[9px] will-change-transform motion-safe:transform-gpu ${index ? 'motion-safe:animate-[cover-scroll-right_88s_linear_infinite]' : 'motion-safe:animate-[cover-scroll-left_80s_linear_infinite]'} group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]`} style={paused ? { animationPlayState: 'paused' } : undefined}>
+          {[0, 1].map(copy => <div key={copy} aria-hidden="true" className="flex gap-[18px] pr-[18px]">{row.map(id => <img key={id} src={coverImages[coverFilesByBook[id - 1]]} alt="" width="360" height="508" loading="lazy" decoding="async" draggable="false" className="aspect-[5/7] w-[108px] flex-none rounded-[6px] bg-white object-contain shadow-[0_12px_24px_#152c4b55] sm:w-[144px]" />)}</div>)}
         </div>)}
       </div>
     </div>
