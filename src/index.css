@@ -63,7 +63,70 @@
   }
 }
 
+.printer-front {
+  display: none;
+}
+
+/* Share one grid area so the two halves stick together while paper scrolls between them. */
+@media (width < 768px), (pointer: coarse), (pointer: none) {
+  #order-printer {
+    display: grid;
+    grid-template-columns: 100%;
+    --base-height: 57cqw;
+  }
+
+  #order-printer > * {
+    grid-area: 1 / 1;
+  }
+
+  .receipt-paper {
+    margin-bottom: var(--base-height);
+    clip-path: none;
+  }
+
+  .receipt-paper::after {
+    display: none;
+  }
+
+  .printer-base, .printer-front {
+    align-self: end;
+    height: var(--base-height);
+    width: 100%;
+    transform: translateZ(0);
+  }
+
+  .printer-body {
+    filter: none;
+  }
+
+  .printer-front {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 11;
+    pointer-events: none;
+    background: var(--color-sand) center bottom / 100% 95cqw no-repeat;
+  }
+
+  .printer-front::before {
+    content: "";
+    position: absolute;
+    inset: auto 17.5% 100%;
+    height: 6cqw;
+    background: linear-gradient(transparent, #34241613 65%, #1a100961);
+  }
+}
+
 @media (prefers-reduced-motion: reduce), (max-height: 410px) {
+  #order-printer {
+    display: block;
+  }
+  .receipt-paper {
+    margin-bottom: 0;
+  }
+  .printer-front {
+    display: none;
+  }
   .printer-base {
     position: relative;
   }
