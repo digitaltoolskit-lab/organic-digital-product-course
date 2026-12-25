@@ -1,3 +1,3 @@
-import { books } from '../reference-data'
+import { books } from "../reference-data";
 
-export type Book = (typeof books)[number]
+export type Book = (typeof books)[number];

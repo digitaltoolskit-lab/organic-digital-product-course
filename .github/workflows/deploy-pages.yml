@@ -23,12 +23,11 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
       - name: Install dependencies
-        run: npm ci
+        run: corepack pnpm install --frozen-lockfile
       - name: Build
-        run: npm run build
+        run: corepack pnpm run build
         env:
           GITHUB_PAGES: "true"
       - name: Add Pages 404 fallback

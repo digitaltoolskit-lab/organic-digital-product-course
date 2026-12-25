@@ -1,37 +1,197 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Poppins:wght@400;500;600;700;800&display=swap');
-@import 'tailwindcss';
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Keep the cutter at the boundary between the 38% lid and 57% base. */
+#order-printer {
+  width: min(100%, max(360px, 80svh));
+  padding-top: min(38%, max(136.8px, 30.4svh), 323px);
+  container-type: inline-size;
+}
+
+.printer-base {
+  position: sticky;
+  aspect-ratio: 100 / 57;
+}
+
+.printer-body {
+  filter: drop-shadow(0 14px 14px #311e112e);
+}
+
+.printer-base.live img {
+  visibility: hidden;
+}
+
+.printer-base.live canvas {
+  opacity: 1;
+}
+
+.receipt-paper {
+  box-shadow: 0 0 22px #361f0d26;
+  clip-path: inset(-30px -40px var(--hidden-paper, 0px));
+}
+
+.receipt-paper::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  transform: translateY(calc(-1 * var(--hidden-paper, 0px)));
+  height: 6cqw;
+  background: linear-gradient(transparent, #34241613 65%, #1a100961);
+}
+
+@container (width < 580px) {
+  .receipt-paper :is(p, li, dl, header + div) {
+    font-size: clamp(12px, 3cqw, 14px);
+    line-height: 1.45;
+  }
+
+  .receipt-paper li {
+    grid-template-columns: 15px 1fr auto;
+    gap: 4px;
+  }
+
+  .receipt-paper h3 {
+    padding-inline: 8px;
+    letter-spacing: normal;
+  }
+
+  .receipt-paper dl > div:last-child {
+    flex-wrap: wrap;
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 410px) {
+  .printer-base {
+    position: relative;
+  }
+}
 
 @theme {
-  --font-sans: 'Poppins', system-ui, sans-serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-script: 'Kaushan Script', cursive;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
   --color-sand: #f5f0e8;
   --color-navy: #0b1524;
 }
 
 @keyframes cover-scroll-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes cover-scroll-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 @layer base {
+  html:has(dialog[data-lenis-prevent][open]) {
+    overflow: hidden;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     color: #1a1a2e;
     background: white;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    text-rendering: optimizeLegibility;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+  main :is(p, li, dd, dt) {
+    line-height: 1.48;
+  }
+
+  main :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  main :is(p, li) {
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 767px) {
+    body {
+      font-size: 14px;
+    }
+
+    main :is(h1) {
+      letter-spacing: -0.015em;
+    }
+
+    main :is(h2) {
+      line-height: 1.16;
+    }
+
+    main :is(p, li) {
+      line-height: 1.42;
+    }
+  }
+
+  @media (max-width: 767px) {
+    main,
+    section,
+    article {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    img,
+    video {
+      backface-visibility: hidden;
+      content-visibility: auto;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+    }
+  }
+
+  @media (max-width: 380px) {
+    main h1 {
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    main h2 {
+      font-size: 22px;
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    [aria-label="Buy now bar"] {
+      padding-inline: 6px;
+    }
+
+    [aria-label="Buy now bar"] a {
+      width: 138px;
+      min-height: 48px;
+    }
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
@@ -45,5 +205,171 @@
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Compact website-wide type scale. Text content is intentionally unchanged. */
+main .text-\[10px\],
+main .text-\[11px\],
+main .text-xs {
+  font-size: 10px;
+}
+
+main .text-\[12px\],
+main .text-sm {
+  font-size: 11px;
+}
+
+main .text-\[13px\],
+main .text-\[14px\],
+main .text-base {
+  font-size: 13px;
+}
+
+main .text-\[15px\],
+main .text-\[16px\],
+main .text-\[17px\],
+main .text-lg {
+  font-size: 15px;
+}
+
+main .text-\[18px\],
+main .text-\[19px\],
+main .text-xl,
+main .text-\[21px\] {
+  font-size: 17px;
+}
+
+main .text-2xl,
+main .text-\[22px\],
+main .text-\[24px\],
+main h3 {
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+main h2,
+main .text-\[26px\],
+main .text-\[27px\],
+main .text-\[28px\],
+main .text-\[29px\],
+main .text-\[30px\],
+main .text-\[34px\],
+main .text-\[38px\],
+main .text-\[42px\],
+main .text-\[44px\],
+main .text-\[52px\] {
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+main h1 {
+  font-size: clamp(28px, 3.7vw, 48px);
+}
+
+.blueprint-reader {
+  margin: auto;
+  width: min(1125px, 97vw);
+  height: min(866px, 97dvh);
+  max-width: none;
+  max-height: none;
+  border: 1px solid #ffffff20;
+  border-radius: clamp(16px, 3vw, 28px);
+  color: white;
+  font-family: var(--font-inter);
+  background:
+    radial-gradient(ellipse at 88% 0%, #ad612d55, transparent 37%),
+    radial-gradient(ellipse at 0% 110%, #29488866, transparent 32%),
+    linear-gradient(160deg, #182230, #0e1827);
+  box-shadow: 0 28px 80px #0007;
+}
+.blueprint-reader::backdrop {
+  background: #050a12dc;
+  backdrop-filter: blur(5px);
+}
+.blueprint-reader button:not(:disabled, :has(img:only-child)) {
+  cursor: pointer;
+}
+.blueprint-reader button:focus-visible {
+  outline: 2px solid #ffac4c;
+}
+.blueprint-reader .round-control {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff20;
+  border: 1px solid #ffffff42;
+  font-size: 30px;
+  line-height: 1;
+  transition: background 0.2s;
+}
+.blueprint-reader .round-control:disabled {
+  opacity: 0.3;
+}
+.blueprint-reader .round-control:enabled:hover {
+  background-color: #ffffff36;
+}
+.blueprint-reader .page-arrow {
+  position: absolute;
+  top: 48%;
+  margin: 0 24px;
+  transform: translateY(-50%);
+}
+.page-stage {
+  container-type: size;
+}
+.reader-sheet {
+  width: min(100cqw, 70.68cqh);
+  aspect-ratio: 3200/4528;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader-sheet {
+    animation: show-sheet 0.2s ease-out;
+  }
+  .blueprint-reader[open] {
+    animation: show-sheet 0.24s ease-out;
+  }
+}
+@keyframes show-sheet {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 640px) {
+  .blueprint-reader .page-arrow {
+    top: auto;
+    bottom: 3px;
+    transform: none;
+    margin: 0 10px;
+  }
+  .blueprint-reader > div:first-child {
+    padding-bottom: 16px;
+  }
+}
+@media (max-height: 570px) {
+  .blueprint-reader > div:first-child {
+    min-height: 540px;
+  }
+  .blueprint-reader .page-arrow {
+    top: 300px;
+    bottom: auto;
+  }
+}
+@media (max-height: 570px) and (max-width: 640px) {
+  .blueprint-reader .page-arrow {
+    top: 491px;
+  }
+}
+
+@container (height < 365px) {
+  .locked-sheet {
+    width: min(100cqw, 310px);
+    height: 100cqh;
+    aspect-ratio: auto;
+  }
+  .locked-sheet a {
+    margin-top: 8px;
+    padding: 9px 16px;
   }
 }
