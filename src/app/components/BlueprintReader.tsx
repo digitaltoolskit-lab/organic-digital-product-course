@@ -4,6 +4,8 @@ import type { Book } from "../types";
 import { previewImage, price, num } from "../utils";
 
 const pages = [1, 2, 3, 4, 5, 6];
+// Compose lock backgrounds only from the free sample pages.
+const lockBackground: Partial<Record<number, number>> = { 2: 2, 3: 4, 5: 2, 7: 5 };
 const lock = (
   <svg
     aria-hidden="true"
@@ -127,7 +129,7 @@ export default function BlueprintReader({ dialogRef, book, folder, onClose }: Pr
           {locked ? (
             <div className="reader-sheet locked-sheet relative isolate grid place-items-center overflow-hidden rounded-xl border border-orange-400/70 bg-slate-900 text-center shadow-[0_0_40px_#ff922933]">
               <img
-                src={previewImage(folder, lang, book.id === 3 ? 4 : [2, 5].includes(book.id) ? 2 : 6, 160)}
+                src={previewImage(folder, lang, lockBackground[book.id] ?? 6, 160)}
                 alt=""
                 className="absolute inset-0 -z-20 size-full scale-110 blur-md"
               />
@@ -137,7 +139,7 @@ export default function BlueprintReader({ dialogRef, book, folder, onClose }: Pr
                   className="absolute inset-x-2 top-2 -z-20 h-[18%] rounded-lg bg-[#cf1854] blur-md"
                 />
               )}
-              {book.id === 3 && (
+              {(book.id === 3 || book.id === 7) && (
                 <img
                   src={previewImage(folder, lang, 6, 160)}
                   alt=""

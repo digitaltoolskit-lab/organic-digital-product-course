@@ -140,6 +140,7 @@ export const books = [
   },
   {
     id: 7,
+    previewFolder: "sales-funnel",
     title: "Sales Funnel & Landing Page Mastery",
     hinglish: "Sales Funnel & Landing Page Mastery",
     lead: "Visitors ko buyers banao — build <b>funnels and landing pages</b> that convert, powered by <b>free organic traffic</b>.",
