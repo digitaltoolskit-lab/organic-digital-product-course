@@ -57,11 +57,11 @@ export default function BookPanel({ book, onOpen }: { book: Book; onOpen: (book:
             {book.hinglish ? "English + Hinglish" : "English"}
           </span>
         </div>
-        <h3 className="mb-2 font-sans text-[21px] leading-[1.22] font-bold tracking-[-.01em] text-navy sm:mb-2.5 sm:text-[29px] lg:text-[32px]">
+        <h3 className="bundle-card-title mb-2 font-sans text-[21px] leading-[1.22] font-bold tracking-[-.01em] text-navy sm:mb-2.5 sm:text-[29px] lg:text-[32px]">
           {book.title}
         </h3>
         <p
-          className="mb-3.5 text-[14.5px] leading-[1.6] text-slate-600 sm:mb-5 sm:text-[16.5px] [&_b]:text-slate-900"
+          className="bundle-card-lead mb-3.5 text-[14.5px] leading-[1.6] font-medium text-slate-600 sm:mb-5 sm:text-[16.5px] [&_b]:text-slate-900"
           dangerouslySetInnerHTML={{ __html: book.lead }}
         />
         <h4 className="mb-2.5 font-sans text-xs font-bold tracking-[1.5px] text-slate-600 uppercase">

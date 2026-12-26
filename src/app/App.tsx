@@ -11,6 +11,7 @@ import FooterSection from "./components/FooterSection";
 import ForWhoSection from "./components/ForWhoSection";
 import HeroSection from "./components/HeroSection";
 import LearningSection from "./components/LearningSection";
+import ProfitCalculator from "./components/ProfitCalculator";
 import ReaderDialog from "./components/ReaderDialog";
 import ReceiptSection from "./components/ReceiptSection";
 import StickyBuyBar from "./components/StickyBuyBar";
@@ -26,6 +27,7 @@ function LandingPage() {
         <HeroSection />
         <FinalCTASection />
         <LearningSection />
+        <ProfitCalculator />
         <BundleSection onOpen={setBook} />
         <FinalCTASection />
         <BonusesSection />

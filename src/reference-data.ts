@@ -163,6 +163,7 @@ export const books = [
   },
   {
     id: 8,
+    previewFolder: "copywriting",
     title: "Copywriting & Content Strategy That Sells",
     hinglish: "Copywriting & Content Strategy Jo Sell Kare",
     lead: "Apne words se kamao — learn <b>copywriting that sells</b> and a content strategy that brings buyers <b>organically</b>.",
@@ -185,6 +186,7 @@ export const books = [
   },
   {
     id: 9,
+    previewFolder: "google-ads-seo",
     title: "How to Sell Digital Products: Google Ads + SEO + Organic",
     hinglish: "Digital Product Kaise Bechein? Google Ads + SEO + Organic",
     lead: "Search se sales tak — get found <b>organically</b> on Google and AI search, then add <b>Google Ads</b> only if you want.",
@@ -207,6 +209,7 @@ export const books = [
   },
   {
     id: 10,
+    previewFolder: "pinterest",
     title: "Sell Digital Products on Pinterest",
     hinglish: "Pinterest Se Digital Products Sell Karo",
     lead: "Zero ads, 100% organic — turn <b>Pinterest</b> into a free traffic and <b>sales machine</b> for your products.",
@@ -229,6 +232,7 @@ export const books = [
   },
   {
     id: 11,
+    previewFolder: "ai-tools",
     title: "Create & Sell Digital Products with AI Tools",
     hinglish: "AI Tools Se Digital Products Banao & Becho",
     lead: "AI se banao, organic se becho — create products fast with <b>ChatGPT, Claude, Gemini &amp; Canva AI</b> and sell them.",
@@ -251,6 +255,7 @@ export const books = [
   },
   {
     id: 12,
+    previewFolder: "templates-downloads",
     title: "Templates, Printables & Digital Downloads",
     hinglish: "Templates, Printables & Digital Downloads",
     lead: "Ek baar banao, baar-baar becho — create <b>Notion, Canva, printable and Excel</b> products and sell them organically.",
@@ -273,6 +278,7 @@ export const books = [
   },
   {
     id: 13,
+    previewFolder: "ebook-writing",
     title: "Ebook Writing to Selling Online",
     hinglish: "Ebook Likhne Se Lekar Sell Karne Tak",
     lead: "Topic se monthly income tak — <b>write, design and sell</b> your own ebook, with AI and organic growth.",
@@ -295,6 +301,7 @@ export const books = [
   },
   {
     id: 14,
+    previewFolder: "course-webinar",
     title: "Online Course & Webinar: Make Money",
     hinglish: "Online Course & Webinar Se Paisa Kamao",
     lead: "Zero se course creator tak — <b>build, launch and sell</b> courses and webinars, with AI and organic growth.",
@@ -317,6 +324,7 @@ export const books = [
   },
   {
     id: 15,
+    previewFolder: "linkedin",
     title: "Selling Digital Products on LinkedIn",
     hinglish: "LinkedIn Par Digital Product Sell Kaise Kare",
     lead: "Profile se payment tak — use <b>LinkedIn</b> to build authority and get <b>leads and sales</b> organically.",
@@ -339,6 +347,7 @@ export const books = [
   },
   {
     id: 16,
+    previewFolder: "reddit",
     title: "How to Sell Digital Products on Reddit",
     hinglish: "How to Sell Digital Products on Reddit",
     lead: "Targeted audience, real trust — sell on <b>Reddit organically</b>, the right way, <b>without getting banned</b>.",
@@ -361,6 +370,7 @@ export const books = [
   },
   {
     id: 17,
+    previewFolder: "no-website",
     title: "Sell Digital Products Without Website",
     hinglish: "Sell Digital Products Without Website",
     lead: "Website ki zarurat nahi — sell <b>organically</b> on <b>24+ ready platforms</b> and social media, starting today.",
@@ -383,6 +393,7 @@ export const books = [
   },
   {
     id: 18,
+    previewFolder: "automation",
     title: "Automation & Systems for Passive Income",
     hinglish: "Automation & Systems Se Passive Income",
     lead: "System ek baar banao, 24/7 kamao — automate delivery, emails and sales with <b>Zapier, Make and AI agents</b>.",
@@ -405,6 +416,7 @@ export const books = [
   },
   {
     id: 19,
+    previewFolder: "scaling",
     title: "Scaling & Brand Building",
     hinglish: "Scaling & Brand Building",
     lead: "₹1L se ₹10L/month — turn your products into a <b>brand</b> with an organic engine, funnels and the right AI stack.",
@@ -427,6 +439,7 @@ export const books = [
   },
   {
     id: 20,
+    previewFolder: "content-ideas",
     title: "1000+ Content Creation Ideas",
     hinglish: "1000+ Content Creation Ideas",
     lead: "Ab ideas kabhi khatam nahi honge — <b>1000+ ideas, hooks and frameworks</b> to sell digital products organically.",

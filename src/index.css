@@ -328,6 +328,39 @@ main h1 {
   font-size: clamp(28px, 3.7vw, 48px);
 }
 
+/* Bundle product cards: keep titles and descriptions readable on all 20 cards. */
+#bundle .bundle-card-title {
+  font-size: 21px;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+}
+
+#bundle .bundle-card-lead {
+  font-size: 15.5px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  #bundle .bundle-card-title {
+    font-size: 24px;
+  }
+
+  #bundle .bundle-card-lead {
+    font-size: 16.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #bundle .bundle-card-title {
+    font-size: 26px;
+  }
+
+  #bundle .bundle-card-lead {
+    font-size: 17px;
+  }
+}
+
 .blueprint-reader {
   margin: auto;
   width: min(1125px, 97vw);
