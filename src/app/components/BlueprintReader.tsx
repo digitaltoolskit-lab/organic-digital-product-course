@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { checkoutHref } from "../../Checkout";
 import type { Book } from "../types";
 import { previewImage, price, num } from "../utils";
@@ -163,7 +163,7 @@ export default function BlueprintReader({ dialogRef, book, folder, onClose }: Pr
                 </p>
                 <a
                   href={checkoutHref}
-                  className="mt-4 whitespace-nowrap rounded-[14px] bg-linear-to-b from-orange-400 to-orange-500 px-7 py-3 text-base font-extrabold text-navy shadow-[0_10px_25px_#ff861959] hover:brightness-110"
+                  className="purchase-wave [--wave-color:#ff922b] relative mt-4 whitespace-nowrap rounded-[14px] bg-linear-to-b from-orange-400 to-orange-500 px-7 py-3 text-base font-extrabold text-navy shadow-[0_10px_25px_#ff861959] hover:brightness-110"
                 >
                   Buy Now — {price}
                 </a>

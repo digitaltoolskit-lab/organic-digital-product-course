@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { checkoutHref } from "../../Checkout";
-import { price } from "../utils";
+import { previewImage, price } from "../utils";
 
 export default function StickyBuyBar() {
   const [visible, setVisible] = useState(false);
@@ -41,11 +41,27 @@ export default function StickyBuyBar() {
       }`}
     >
       <div className="pointer-events-auto mx-auto flex max-w-[820px] flex-row items-center justify-between gap-1.5 rounded-[12px] border border-orange-400/45 bg-linear-to-b from-[#141414] to-[#0b0b0b] p-1.5 text-left text-white shadow-[0_-5px_20px_#0005] sm:max-w-[760px] sm:gap-3 sm:rounded-[15px] sm:p-2">
+        <div
+          className="relative mx-1 hidden h-11 w-12 shrink-0 min-[360px]:max-sm:block"
+          aria-hidden="true"
+        >
+          {["content-ideas", "reddit", "blueprint"].map((folder, i) => (
+            <img
+              key={folder}
+              src={previewImage(folder, "en", 1, 160)}
+              alt=""
+              width="30"
+              height="42"
+              loading="lazy"
+              className={`absolute bottom-0 rounded-[3px] ring-1 ring-white/30 shadow-md ${["left-0 -rotate-12", "right-0 rotate-12", "left-[9px] -translate-y-0.5"][i]}`}
+            />
+          ))}
+        </div>
         <div className="min-w-0 flex-1 text-[10px] leading-[1.18] font-bold sm:text-[12px] sm:leading-[1.3]">
-          <p className="sm:hidden">
-            🌱 Sell organically · 20 eBooks
-            <br />
-            <b className="text-orange-300">(English + Hinglish)</b> · 30 Bonuses
+          <p className="pl-1 leading-tight sm:hidden">
+            <strong className="block text-[14px] font-extrabold">20 eBooks</strong>
+            <span className="block text-[11px] text-amber-300">+ 30 Free Bonuses</span>
+            <span className="mt-0.5 block font-medium text-slate-200">English + Hinglish</span>
           </p>
           <p className="hidden sm:block">
             🌱 Sell organically · 20 eBooks{" "}
@@ -63,15 +79,27 @@ export default function StickyBuyBar() {
           <span className="absolute -top-2 right-2 hidden rounded-full border border-amber-500 bg-amber-200 px-1.5 py-px text-[9px] tracking-wide uppercase sm:block">
             ⚡ Instant access
           </span>
-          <span className="sm:hidden">
-            🎁 Gift Yourself
-            <br />
-            Organic Business
+          <span className="flex items-center justify-center gap-1 text-[15px] tracking-tight sm:hidden">
+            Buy Now {price}
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
           </span>
+          <span className="mt-1 text-[10px] font-semibold sm:hidden">Lifetime access</span>
           <span className="hidden sm:inline">
             🎁 Gift Yourself an Organic Digital Product Business
           </span>
-          <span className="mt-0.5 text-[9px] sm:text-[11px]">Only {price} →</span>
+          <span className="mt-0.5 hidden sm:inline sm:text-[11px]">Only {price} →</span>
         </a>
       </div>
     </aside>

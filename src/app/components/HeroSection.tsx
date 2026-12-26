@@ -1,3 +1,4 @@
+import LeadDemo from "./hero/LeadDemo";
 import BuyButton from "./BuyButton";
 import CoverRows from "./hero/CoverRows";
 import HeroCopy from "./hero/HeroCopy";
@@ -24,6 +25,7 @@ export default function HeroSection() {
       <BuyButton />
       <CoverRows />
       <OrganicResults />
+      <LeadDemo />
     </section>
   );
 }

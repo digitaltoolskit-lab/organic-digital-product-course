@@ -10,6 +10,7 @@ import FinalCTASection from "./components/FinalCTASection";
 import FooterSection from "./components/FooterSection";
 import ForWhoSection from "./components/ForWhoSection";
 import HeroSection from "./components/HeroSection";
+import MarketingSection from "./components/MarketingSection";
 import LearningSection from "./components/LearningSection";
 import ProfitCalculator from "./components/ProfitCalculator";
 import ReaderDialog from "./components/ReaderDialog";
@@ -26,6 +27,7 @@ function LandingPage() {
         {/* Reorder these sections to change the landing-page flow. */}
         <HeroSection />
         <FinalCTASection />
+        <MarketingSection />
         <LearningSection />
         <ProfitCalculator />
         <BundleSection onOpen={setBook} />

@@ -10,7 +10,7 @@ export default function useLandingMotion(readerOpen: boolean) {
     let scroll: Lenis | undefined;
     function update() {
       scroll?.destroy();
-      scroll = desktop.matches ? new Lenis({ autoRaf: true, lerp: 0.16 }) : undefined;
+      scroll = desktop.matches ? new Lenis({ autoRaf: true, lerp: 0.1 }) : undefined;
     }
     update();
     desktop.addEventListener("change", update);
@@ -21,8 +21,15 @@ export default function useLandingMotion(readerOpen: boolean) {
   }, [readerOpen]);
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const active = new Set<Animation>();
+    const stopAnimations = () => {
+      active.forEach((animation) => animation.cancel());
+      active.clear();
+    };
+    motion.addEventListener("change", stopAnimations);
+    let initial = true;
     const observer = new IntersectionObserver((entries) => {
       const rows = new Map<number, number>();
       for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -31,29 +38,39 @@ export default function useLandingMotion(readerOpen: boolean) {
 
         // Keep restored scroll positions and fast jumps immediately readable.
         const top = Math.round(boundingClientRect.top);
-        if (!motion.matches || top < window.innerHeight * 0.7) continue;
+        if (initial || !motion.matches || top < window.innerHeight * 0.65) continue;
         const column = rows.get(top) ?? 0;
         rows.set(top, column + 1);
-        target.animate(
+        const cover = target.matches("#bundle article > div:first-child");
+        const details = target.matches("#bundle article > div:last-child");
+        const lift = window.innerWidth < 768 ? 26 : 38;
+        const animation = target.animate(
           [
-            { opacity: 0.25, transform: "translateY(16px)" },
-            { opacity: 1, transform: "translateY(0)" },
+            { opacity: 0.08, translate: `0 ${lift}px`, scale: cover ? "0.965" : "1" },
+            { opacity: 1, translate: "0 0", scale: "1" },
           ],
           {
-            duration: 460,
-            delay: Math.min(column * 45, 135),
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: cover ? 1100 : 920,
+            delay: details && window.innerWidth >= 1024 ? 105 : Math.min(column * 70, 210),
+            easing: "cubic-bezier(0.2, 0.72, 0.25, 1)",
             fill: "backwards",
           },
         );
+        active.add(animation);
+        animation.onfinish = () => active.delete(animation);
       }
+      initial = false;
     });
 
     document
       .querySelectorAll(
-        "main :is(article, header:not(#order-printer *), section > h2, section > ol > li, [data-reveal])",
+        "main :is(article:not(#bundle article), #bundle article > div, header:not(#order-printer *), section > h2, section > span:first-child, section > h2 + p, section > ol > li, [aria-labelledby='profit-heading'] > div, [data-reveal])",
       )
       .forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", stopAnimations);
+      stopAnimations();
+    };
   }, []);
 }
