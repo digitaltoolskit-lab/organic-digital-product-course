@@ -1,3 +1,4 @@
+import { checkoutHref } from "../../Checkout";
 import { books, bonuses } from "../../reference-data";
 import { num, price } from "../utils";
 import BuyButton from "./BuyButton";
@@ -91,9 +92,17 @@ export default function ReceiptSection() {
                 </dd>
               </div>
             ))}
-            <div className="mt-2.5 flex items-center justify-between rounded-lg bg-[#1a1a2e] px-4 py-3.5 text-white">
+            <div className="relative mt-2.5 flex items-center justify-between rounded-lg bg-[#1a1a2e] px-4 py-3.5 text-white">
               <dt className="font-bold tracking-[1.5px] uppercase">You pay today</dt>
-              <dd className="text-[28px] font-extrabold text-green-300">{price}</dd>
+              <dd className="text-[28px] font-extrabold text-green-300">
+                <a
+                  href={checkoutHref}
+                  aria-label={`You pay today ${price}, go to checkout`}
+                  className="after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-green-400"
+                >
+                  {price}
+                </a>
+              </dd>
             </div>
           </dl>
           <p className="mt-3 text-center text-sm text-slate-600">

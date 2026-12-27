@@ -494,6 +494,21 @@ main h1 {
   0% { opacity: .75; transform: scale(1); }
   80%, 100% { opacity: 0; transform: scale(2.5); }
 }
+.live-status-dot {
+  position: relative;
+}
+.live-status-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #4cbb17;
+  animation: live-status-pulse 2.1s ease-out infinite;
+}
+@keyframes live-status-pulse {
+  0% { opacity: .55; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.2); }
+}
 .lead-demo[data-running="true"] .lead-status::after {
   content: "";
   position: absolute;

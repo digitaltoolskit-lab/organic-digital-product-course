@@ -637,34 +637,44 @@ export const faq = [
   [
     "Ye bundle kiske liye hai?",
     "Ye bundle har us insaan ke liye hai jo digital products (ebooks, courses, templates, printables) bechna chahta hai — <b>bina ads pe paisa lagaye, 100% organic tarike se</b> — chahe aap beginner ho ya intermediate. Isme <b>20 PDF eBooks (English + Hinglish)</b> aur <b>30 Premium Bonuses</b> ek hi bundle mein milte hain.",
+    "Who is this bundle for?",
+    "This bundle is for beginners and intermediate sellers who want to sell e-books, courses, templates or printables <b>without paying for ads</b>. It includes <b>20 PDF e-books</b> and <b>30 premium bonuses</b>.",
   ],
   [
     "Is bundle mein exactly kya-kya milega?",
     "Aapko ye sab ek hi payment mein milta hai:\n      <ul>\n        <li><b>20 PDF eBooks</b> — 2026–27 Edition, English aur Hinglish dono mein (Templates wali ebook English mein)</li>\n        <li><b>30 Premium Bonuses</b> — bilkul free</li>\n        <li><b>Lifetime Access</b> — ek baar ₹199, koi monthly fee nahi</li>\n      </ul>",
+    "What exactly is included?",
+    "One payment gives you<ul><li><b>20 PDF e-books</b> from the 2026–27 edition in English and Hinglish, except the templates guide, which is in English.</li><li><b>30 premium bonuses</b> at no extra cost.</li><li><b>Lifetime access</b> for ₹199 with no monthly fee.</li></ul>",
   ],
   [
     "Kya ads chalana zaroori hai?",
     "Bilkul nahi! Ye bundle <b>organic-first</b> hai — Instagram, YouTube, Pinterest, LinkedIn, Reddit, WhatsApp, Email aur SEO se bina ek rupaya ads pe lagaye sales laana sikhata hai. Meta Ads aur Google Ads ki guides sirf <b>optional</b> hain, jab aap scale karna chahein.",
+    "Do I need to run ads?",
+    "No. You’ll learn to attract buyers through Instagram, YouTube, Pinterest, LinkedIn, Reddit, WhatsApp, email and SEO. The Meta Ads and Google Ads guides are <b>optional</b> if you decide to expand later.",
   ],
   [
     "Kya ye sirf theory hai ya practical bhi hai?",
     'Ye practical hai. eBooks ke har chapter ke end mein <b>action steps</b> hain, saath mein real examples, tools ke naam aur copy-paste prompts, scripts aur checklists. Ye "padho aur karo" wala system hai.',
+    "Does the bundle include practical exercises?",
+    "Yes. Each chapter ends with <b>action steps</b>. You’ll also find real examples, suggested tools, ready-to-use prompts, scripts and checklists.",
   ],
   [
     "Main beginner hoon, kya mujhe ye samajh aayega?",
     'Haan ji! eBooks bilkul basics se start hoti hain — shuru <b>Ebook 01: A to Z Blueprint</b> se karein. Aap English ya Hinglish, jo bhi aasan lage, wo version padh sakte hain. Bonuses mein "Digital Product Selling For Beginners" aur "7 Din Mein Digital Product Sell Karna Seekho" jaisi guides bhi hain.',
+    "Can I follow along as a beginner?",
+    "Yes. Start with <b>E-book 01, The A to Z Blueprint</b>, in English or Hinglish. The bonuses include Digital Product Selling for Beginners and a seven-day guide to selling digital products.",
   ],
   [
     "Kya lifetime access milega?",
     "Haan ji! Ek baar <b>₹199</b> ka payment karo aur 20 eBooks aur saare 30 bonuses hamesha ke liye aapke paas rahenge. Koi monthly subscription nahi hai.",
+    "Do I get lifetime access?",
+    "Yes. A single payment of <b>₹199</b> gives you lifetime access to all 20 e-books and 30 bonuses. There’s no monthly subscription.",
   ],
   [
     "Mujhe results kab tak dikhenge?",
     "Ye depend karta hai aap kitna fast implement karte ho. Jo log seriously 30 din consistently kaam karte hain, unko pehle results dikhne lagte hain.",
-  ],
-  [
-    "Kya checkout par payment hoti hai?",
-    "Abhi checkout ek preview hai. Isme payment nahi hoti aur koi order place nahi hota.",
+    "How soon can I expect results?",
+    "It depends on how consistently you put the lessons into practice. You may start to see results after 30 days of regular work, but timing varies.",
   ],
 ];
 

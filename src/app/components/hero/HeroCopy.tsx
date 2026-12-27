@@ -2,7 +2,7 @@ export default function HeroCopy() {
   return (
     <>
       <div className="order-1 mb-[18px] ml-3 flex w-fit max-w-[calc(100%-12px)] items-center gap-2 rounded-full border border-[#4cbb1773] bg-[#4cbb171f] px-3.5 py-2 text-xs font-semibold tracking-[.07em] text-[#286d10] uppercase md:col-start-1 md:row-start-1">
-        <span className="size-2 shrink-0 rounded-full bg-[#4cbb17]" />
+        <span className="live-status-dot size-2 shrink-0 rounded-full bg-[#4cbb17]" />
         Organic-First · Ads Guides Included
       </div>
 
