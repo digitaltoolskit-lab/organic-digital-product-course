@@ -17,7 +17,7 @@ export default function HeroCopy() {
         </span>
       </h1>
 
-      <p className="order-3 mb-[22px] max-w-[580px] text-[clamp(15px,1.4vw,17.5px)] leading-[1.65] text-[#4a6140] md:col-start-1 md:row-start-3">
+      <p className="order-3 mb-[22px] max-w-[580px] text-[clamp(13.5px,1.25vw,16.5px)] leading-[1.65] text-[#4a6140] md:col-start-1 md:row-start-3">
         Your complete library of <strong className="text-[#12300a]">20 ebooks</strong> in{" "}
         <strong className="text-[#286d10]">English + Hinglish</strong>, plus{" "}
         <strong className="text-[#286d10]">30 premium bonuses</strong>. Our main focus is{" "}

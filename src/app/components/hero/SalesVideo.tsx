@@ -1,3 +1,4 @@
+import poster from "../../../assets/fast/poster.webp";
 import { useRef, useState } from "react";
 import Arrow from "../Arrow";
 
@@ -40,11 +41,11 @@ export default function SalesVideo() {
               ref={videoRef}
               className="block aspect-video w-full object-contain will-change-transform [transform:translateZ(0)]"
               src={`${import.meta.env.BASE_URL}ProToolsKit_Sales_Video_v2.mp4`}
-              poster={`${import.meta.env.BASE_URL}ProToolsKit_Video_Cover.png`}
+              poster={poster}
               controls
               loop
               playsInline
-              preload="auto"
+              preload="none"
               controlsList="nodownload noplaybackrate"
               disablePictureInPicture
               disableRemotePlayback

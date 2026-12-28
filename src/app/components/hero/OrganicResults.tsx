@@ -1,9 +1,8 @@
-const resultImages = [
-  "/organic-result-1.png",
-  "/organic-result-2.webp",
-  "/organic-result-3.webp",
-  "/organic-result-4.webp",
-];
+import result2 from "../../../assets/fast/result-2.webp";
+import result3 from "../../../assets/fast/result-3.webp";
+import result4 from "../../../assets/fast/result-4.webp";
+
+const resultImages = [import.meta.env.BASE_URL + "organic-result-1.png", result2, result3, result4];
 
 export default function OrganicResults() {
   return (
@@ -11,7 +10,7 @@ export default function OrganicResults() {
       aria-labelledby="organic-results-heading"
       className="mx-auto w-full max-w-[1240px] px-[18px] pt-1 pb-7 text-center sm:px-6 sm:pb-10"
     >
-      <h2
+      <h2 data-reveal
         id="organic-results-heading"
         className="mb-5 text-[clamp(20px,3vw,34px)] leading-tight font-extrabold text-[#1b1f58] sm:mb-7"
       >
@@ -28,7 +27,7 @@ export default function OrganicResults() {
             className="min-w-[78vw] snap-center overflow-hidden rounded-[14px] border border-[#dfe8e1] bg-white p-1.5 shadow-[0_14px_35px_-18px_#1d4e2f55] transition-transform duration-300 hover:-translate-y-1 sm:min-w-0 sm:rounded-[16px]"
           >
             <img
-              src={`${import.meta.env.BASE_URL}${image.replace(/^\//, "")}`}
+              src={image}
               alt={`Organic selling result ${index + 1}`}
               loading="lazy"
               decoding="async"

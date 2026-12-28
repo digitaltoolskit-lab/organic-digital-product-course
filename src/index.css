@@ -1,25 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Poppins:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
-/* Keep the cutter at the boundary between the 38% lid and 57% base. */
+/* The printer and receipt share a track. The slot is 57% of the printer width
+   above its bottom edge, including when the viewport changes size. */
 #order-printer {
   width: min(100%, max(360px, 80svh));
   padding-top: min(38%, max(136.8px, 30.4svh), 323px);
   container-type: inline-size;
+  display: grid;
+  grid-template-columns: 100%;
+  --base-height: 57cqw;
 }
 
-.printer-base {
+#order-printer > * {
+  grid-area: 1 / 1;
+}
+
+.printer-base,
+.printer-front {
   position: sticky;
-  aspect-ratio: 100 / 57;
+  bottom: 0;
+  align-self: end;
+  height: var(--base-height);
+  width: 100%;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
-.printer-body {
-  filter: drop-shadow(0 14px 14px #311e112e);
+.printer-body img,
+.printer-mask img {
+  content-visibility: visible;
+}
+
+.printer-body img,
+.printer-body canvas {
+  transition: opacity 180ms ease-out;
 }
 
 .printer-base.live img {
-  visibility: hidden;
+  opacity: 0;
 }
 
 .printer-base.live canvas {
@@ -27,24 +46,95 @@
 }
 
 .receipt-paper {
+  margin-bottom: var(--base-height);
   box-shadow: 0 0 22px #361f0d26;
-  clip-path: inset(-30px -40px var(--hidden-paper, 0px));
 }
 
-.receipt-paper::after {
+/* Fallback for browsers without scroll timelines. Cover only the paper below the slot. */
+.printer-front {
+  z-index: 11;
+}
+
+.printer-mask {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--color-sand);
+}
+
+.printer-front::before {
   content: "";
   position: absolute;
-  pointer-events: none;
-  inset: auto 0 0;
-  transform: translateY(calc(-1 * var(--hidden-paper, 0px)));
+  inset: auto 17.5% 100%;
   height: 6cqw;
   background: linear-gradient(transparent, #34241613 65%, #1a100961);
 }
 
+/* Keep the paper on the browser's scroll timeline, independent of WebGL frame time. */
+@supports (animation-timeline: view(block 0px 57cqw)) and (animation-range: entry-crossing 0% entry-crossing 100%) {
+  @media (prefers-reduced-motion: no-preference) and (height > 410px) {
+    .receipt-paper {
+      animation: receipt-feed linear both;
+      animation-timeline: view(block 0px var(--feed-inset, var(--base-height)));
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .printer-mask {
+      display: none;
+    }
+  }
+}
+
+/* Anchor the cutter to the small viewport as mobile browser controls retract. */
+@media (width < 768px), (pointer: coarse), (pointer: none) {
+  @media (prefers-reduced-motion: no-preference) and (height > 410px) {
+    #order-printer {
+      overflow: clip;
+      --feed-inset: calc(100lvh - 100svh + var(--base-height));
+    }
+
+    .printer-base, .printer-front {
+      align-self: start;
+      top: calc(100svh - var(--base-height));
+      bottom: auto;
+    }
+
+    /* Cover the extra space when the browser toolbar retracts. */
+    .printer-front::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(100lvh - 100svh + 1px);
+      background: var(--color-sand);
+    }
+
+    .printer-mask {
+      pointer-events: auto;
+    }
+
+    .printer-body img, .printer-mask img {
+      height: 95cqw;
+      max-height: none;
+      content-visibility: visible;
+    }
+
+  }
+}
+
+@keyframes receipt-feed {
+  from { clip-path: inset(0 -40px 100%); }
+  to { clip-path: inset(0 -40px 0%); }
+}
+
 @container (width < 580px) {
   .receipt-paper :is(p, li, dl, header + div) {
-    font-size: clamp(12px, 3cqw, 14px);
+    font-size: clamp(13px, 3.4cqw, 14px);
     line-height: 1.45;
+  }
+
+  .receipt-paper li > span:first-child,
+  .receipt-paper h3 span {
+    font-size: 11px;
   }
 
   .receipt-paper li {
@@ -60,60 +150,6 @@
   .receipt-paper dl > div:last-child {
     flex-wrap: wrap;
     padding-inline: 10px;
-  }
-}
-
-.printer-front {
-  display: none;
-}
-
-/* Share one grid area so the two halves stick together while paper scrolls between them. */
-@media (width < 768px), (pointer: coarse), (pointer: none) {
-  #order-printer {
-    display: grid;
-    grid-template-columns: 100%;
-    --base-height: 57cqw;
-  }
-
-  #order-printer > * {
-    grid-area: 1 / 1;
-  }
-
-  .receipt-paper {
-    margin-bottom: var(--base-height);
-    clip-path: none;
-  }
-
-  .receipt-paper::after {
-    display: none;
-  }
-
-  .printer-base, .printer-front {
-    align-self: end;
-    height: var(--base-height);
-    width: 100%;
-    transform: translateZ(0);
-  }
-
-  .printer-body {
-    filter: none;
-  }
-
-  .printer-front {
-    display: block;
-    position: sticky;
-    bottom: 0;
-    z-index: 11;
-    pointer-events: none;
-    background: var(--color-sand) center bottom / 100% 95cqw no-repeat;
-  }
-
-  .printer-front::before {
-    content: "";
-    position: absolute;
-    inset: auto 17.5% 100%;
-    height: 6cqw;
-    background: linear-gradient(transparent, #34241613 65%, #1a100961);
   }
 }
 
@@ -529,7 +565,34 @@ main h1 {
   78%, 100% { opacity: 0; transform: scale(1.065, 1.38); }
 }
 
+@keyframes purchase-tilt {
+  0%, 50%, 100% { rotate: 0deg; }
+  12% { rotate: -0.85deg; }
+  35% { rotate: 0.85deg; }
+}
+
+@keyframes purchase-glaze {
+  0%, 8% { background-position: 100% 50%; }
+  41%, 100% { background-position: 0% 50%; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .purchase-wave {
+    animation: purchase-tilt 4.8s ease-in-out infinite;
+  }
+
+  /* Keep the shine inside the rounded face without clipping the outer pulse. */
+  .purchase-wave::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 42%, #ffffff16 46%, #ffffff55 49%, #ffffff18 51%, transparent 56%) no-repeat;
+    background-size: 280% 100%;
+    animation: purchase-glaze 4.8s ease-in-out infinite;
+  }
+
   .purchase-wave::after {
     content: "";
     position: absolute;
@@ -568,4 +631,57 @@ main h1 {
 @keyframes sticky-glint {
   0%, 12% { transform: translateX(-100%); }
   38%, 100% { transform: translateX(100%); }
+}
+
+[data-offscreen][data-loop],
+.purchase-wave[data-offscreen],
+.purchase-wave[data-offscreen]::before,
+.purchase-wave[data-offscreen]::after {
+  animation-play-state: paused;
+}
+
+/* Compact the audience cards without changing the shared learning cards. */
+@media (width < 768px) {
+  .bundle-audience h2 {
+    font-size: clamp(21px, 6vw, 26px);
+  }
+
+  .bundle-audience article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 10px 7px 12px;
+    border-radius: 13px;
+  }
+
+  .bundle-audience article > span:first-child {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+  }
+
+  .bundle-audience h3 {
+    font-size: clamp(14px, 3.7vw, 16px);
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+
+  main .bundle-audience p,
+  main .bundle-audience li {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .bundle-audience article p {
+    margin: 4px 0 7px;
+  }
+
+  .bundle-audience article > span:last-child {
+    margin-top: auto;
+    padding: 3px 6px;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
 }

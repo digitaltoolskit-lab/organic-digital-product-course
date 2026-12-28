@@ -13,7 +13,7 @@ export default function BundleGrid({ onOpen }: BundleGridProps) {
 
   return (
     <div className="mx-auto max-w-[1172px]">
-      <div className="grid gap-[18px] sm:gap-7">
+      <div data-book-grid className="grid gap-[18px] sm:gap-7">
         {visibleBooks.map((book) => (
           <BookPanel key={book.id} book={book} onOpen={onOpen} />
         ))}

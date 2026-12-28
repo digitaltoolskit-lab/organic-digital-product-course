@@ -5,33 +5,33 @@ const coverRows = [
   [1, 17, 13, 12, 14, 11, 18, 8, 7, 19],
 ];
 
-const coverImages = import.meta.glob<string>("../../../../HD-*.png", {
+const coverImages = import.meta.glob<string>("../../../assets/fast/HD-*.webp", {
   eager: true,
   import: "default",
   query: "?url",
 });
 
 const coverFilesByBook = [
-  "../../../../HD-16-Blueprint.png",
-  "../../../../HD-05-Instagram.png",
-  "../../../../HD-03-Facebook-Ads.png",
-  "../../../../HD-06-YouTube.png",
-  "../../../../HD-00-WhatsApp-Telegram.png",
-  "../../../../HD-01-Email-Marketing.png",
-  "../../../../HD-18-Sales-Funnel.png",
-  "../../../../HD-19-Copywriting.png",
-  "../../../../HD-02-Digital-Products.png",
-  "../../../../HD-07-Pinterest.png",
-  "../../../../HD-11-AI-Tools.png",
-  "../../../../HD-13-Templates.png",
-  "../../../../HD-14-Ebook.png",
-  "../../../../HD-12-Online-Course.png",
-  "../../../../HD-09-LinkedIn.png",
-  "../../../../HD-08-Reddit.png",
-  "../../../../HD-15-Without-Website.png",
-  "../../../../HD-10-Automation.png",
-  "../../../../HD-17-Scaling.png",
-  "../../../../HD-04-Content-Ideas.png",
+  "../../../assets/fast/HD-16-Blueprint.webp",
+  "../../../assets/fast/HD-05-Instagram.webp",
+  "../../../assets/fast/HD-03-Facebook-Ads.webp",
+  "../../../assets/fast/HD-06-YouTube.webp",
+  "../../../assets/fast/HD-00-WhatsApp-Telegram.webp",
+  "../../../assets/fast/HD-01-Email-Marketing.webp",
+  "../../../assets/fast/HD-18-Sales-Funnel.webp",
+  "../../../assets/fast/HD-19-Copywriting.webp",
+  "../../../assets/fast/HD-02-Digital-Products.webp",
+  "../../../assets/fast/HD-07-Pinterest.webp",
+  "../../../assets/fast/HD-11-AI-Tools.webp",
+  "../../../assets/fast/HD-13-Templates.webp",
+  "../../../assets/fast/HD-14-Ebook.webp",
+  "../../../assets/fast/HD-12-Online-Course.webp",
+  "../../../assets/fast/HD-09-LinkedIn.webp",
+  "../../../assets/fast/HD-08-Reddit.webp",
+  "../../../assets/fast/HD-15-Without-Website.webp",
+  "../../../assets/fast/HD-10-Automation.webp",
+  "../../../assets/fast/HD-17-Scaling.webp",
+  "../../../assets/fast/HD-04-Content-Ideas.webp",
 ] as const;
 
 export default function CoverRows() {
@@ -39,7 +39,7 @@ export default function CoverRows() {
 
   return (
     <div className="group relative overflow-hidden pt-1.5 pb-[46px] text-center">
-      <h2 className="px-5 text-[clamp(18px,2.2vw,26px)] leading-tight font-bold">
+      <h2 data-reveal className="px-5 text-[clamp(18px,2.2vw,26px)] leading-tight font-bold">
         <span className="text-[#2a780d]">Every ebook you need to sell organically</span> — one
         complete system
       </h2>
@@ -59,7 +59,7 @@ export default function CoverRows() {
           {coverRows.map((row, index) => (
             <div
               key={index}
-              className={`flex w-max py-[9px] will-change-transform motion-safe:transform-gpu ${index ? "motion-safe:animate-[cover-scroll-right_88s_linear_infinite]" : "motion-safe:animate-[cover-scroll-left_80s_linear_infinite]"} group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]`}
+              data-loop="" className={`flex w-max py-[9px] will-change-transform motion-safe:transform-gpu ${index ? "motion-safe:animate-[cover-scroll-right_88s_linear_infinite]" : "motion-safe:animate-[cover-scroll-left_80s_linear_infinite]"} group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]`}
               style={paused ? { animationPlayState: "paused" } : undefined}
             >
               {[0, 1].map((copy) => (
@@ -72,6 +72,7 @@ export default function CoverRows() {
                       width="360"
                       height="508"
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       draggable="false"
                       className="aspect-[5/7] w-[108px] flex-none rounded-[6px] bg-white object-contain shadow-[0_12px_24px_#152c4b55] sm:w-[144px]"

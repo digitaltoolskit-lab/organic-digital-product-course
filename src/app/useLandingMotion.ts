@@ -1,16 +1,20 @@
-import Lenis from "lenis";
 import { useEffect } from "react";
+import Lenis from "lenis";
 
-export default function useLandingMotion(readerOpen: boolean) {
+export default function useLandingMotion() {
   useEffect(() => {
-    if (readerOpen) return;
-
-    if (!("matchMedia" in window)) return;
+    // Give mouse wheels a short glide while leaving touch scrolling native.
     const desktop = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     let scroll: Lenis | undefined;
     function update() {
       scroll?.destroy();
-      scroll = desktop.matches ? new Lenis({ autoRaf: true, lerp: 0.1 }) : undefined;
+      scroll = desktop.matches
+        ? new Lenis({
+            autoRaf: true,
+            lerp: 0.26,
+            prevent: (node) => node instanceof HTMLDialogElement,
+          })
+        : undefined;
     }
     update();
     desktop.addEventListener("change", update);
@@ -18,7 +22,19 @@ export default function useLandingMotion(readerOpen: boolean) {
       desktop.removeEventListener("change", update);
       scroll?.destroy();
     };
-  }, [readerOpen]);
+  }, []);
+
+  // Only animate loops close to the viewport.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+      }
+    }, { rootMargin: "160px 0px" });
+    document.querySelectorAll("main .purchase-wave, main [data-loop]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
@@ -43,16 +59,16 @@ export default function useLandingMotion(readerOpen: boolean) {
         rows.set(top, column + 1);
         const cover = target.matches("#bundle article > div:first-child");
         const details = target.matches("#bundle article > div:last-child");
-        const lift = window.innerWidth < 768 ? 26 : 38;
+        const lift = window.innerWidth < 768 ? 22 : 30;
         const animation = target.animate(
           [
-            { opacity: 0.08, translate: `0 ${lift}px`, scale: cover ? "0.965" : "1" },
+            { opacity: 0.32, translate: `0 ${lift}px`, scale: cover ? "0.982" : "1" },
             { opacity: 1, translate: "0 0", scale: "1" },
           ],
           {
-            duration: cover ? 1100 : 920,
-            delay: details && window.innerWidth >= 1024 ? 105 : Math.min(column * 70, 210),
-            easing: "cubic-bezier(0.2, 0.72, 0.25, 1)",
+            duration: cover ? 720 : 620,
+            delay: details && window.innerWidth >= 1024 ? 75 : Math.min(column * 45, 135),
+            easing: "cubic-bezier(0.22, 0.68, 0.28, 1)",
             fill: "backwards",
           },
         );
@@ -60,14 +76,28 @@ export default function useLandingMotion(readerOpen: boolean) {
         animation.onfinish = () => active.delete(animation);
       }
       initial = false;
-    });
+    }, { rootMargin: "0px 0px -24px" });
 
     document
       .querySelectorAll(
         "main :is(article:not(#bundle article), #bundle article > div, header:not(#order-printer *), section > h2, section > span:first-child, section > h2 + p, section > ol > li, [aria-labelledby='profit-heading'] > div, [data-reveal])",
       )
       .forEach((element) => observer.observe(element));
+    // Products 11-20 mount only when the visitor expands the bundle.
+    const grid = document.querySelector("[data-book-grid]");
+    const additions = new MutationObserver((records) => {
+      for (const record of records) {
+        record.removedNodes.forEach((node) => {
+          if (node instanceof Element) node.querySelectorAll(":scope > div").forEach((el) => observer.unobserve(el));
+        });
+        record.addedNodes.forEach((node) => {
+          if (node instanceof Element) node.querySelectorAll(":scope > div").forEach((el) => observer.observe(el));
+        });
+      }
+    });
+    if (grid) additions.observe(grid, { childList: true });
     return () => {
+      additions.disconnect();
       observer.disconnect();
       motion.removeEventListener("change", stopAnimations);
       stopAnimations();

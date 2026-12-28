@@ -45,7 +45,7 @@ export async function createPrinter(canvas: HTMLCanvasElement, signal: AbortSign
   });
   let lastAngle = -1;
   return (angle: number, width: number) => {
-    const pixels = Math.min(2048, Math.round(width * Math.max(2, devicePixelRatio)));
+    const pixels = Math.min(2048, Math.round(width * Math.min(2, Math.max(1.25, devicePixelRatio))));
     if (canvas.width !== pixels) renderer.setSize(pixels, Math.round(pixels * 0.95), false);
     else if (Math.abs(lastAngle - angle) < 0.001) return;
     lastAngle = angle;

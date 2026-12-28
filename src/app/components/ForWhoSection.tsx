@@ -4,26 +4,26 @@ import IconCard from "./IconCard";
 
 export default function ForWhoSection() {
   return (
-    <section className="bg-sand px-4 pt-12 text-center">
-      <span className="inline-block rounded-full border border-green-200 bg-green-50 px-5 py-2 text-xs font-bold tracking-[.16em] text-green-800 uppercase">
+    <section className="bundle-audience bg-sand px-2.5 pt-6 text-center md:px-4 md:pt-12">
+      <span className="inline-block rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs md:px-5 md:py-2 font-bold tracking-[.16em] text-green-800 uppercase">
         Made for you
       </span>
-      <h2 className="mt-4 font-display text-[28px] font-extrabold sm:text-[42px]">
+      <h2 className="mt-2 md:mt-4 font-display text-[28px] font-extrabold sm:text-[42px]">
         Who Is This Bundle <em className="text-[#2e7d32]">For?</em>
       </h2>
-      <p className="mx-auto mt-2 mb-8 max-w-[680px] text-sm text-slate-700 sm:text-base">
+      <p className="mx-auto mt-1.5 mb-4 md:mt-2 md:mb-8 max-w-[680px] text-sm text-slate-700 sm:text-base">
         If you see yourself in <b>even one</b> of these, this bundle was built for you — learn to
         sell digital products <b>organically</b>, step by step from zero, in{" "}
         <b>English + Hinglish</b>.
       </p>
-      <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4 lg:gap-4">
         {audience.map((item) => (
           <IconCard key={item.title} item={item} named />
         ))}
       </div>
       <div
         data-reveal
-        className="mx-auto mt-8 flex max-w-[900px] flex-col gap-3 rounded-[18px] border border-dashed border-red-300 bg-white px-5 py-5 text-left text-sm leading-[21px] md:flex-row md:items-center md:gap-5 md:px-[26px]"
+        className="mx-auto mt-3 md:mt-8 flex max-w-[900px] flex-col gap-1.5 rounded-[14px] md:rounded-[18px] border border-dashed border-red-300 bg-white px-3 py-2.5 md:py-5 text-left text-sm leading-[21px] md:flex-row md:items-center md:gap-5 md:px-[26px]"
       >
         <h3 className="flex shrink-0 items-center gap-1.5 font-bold text-[#c62828]">
           <svg
@@ -39,7 +39,7 @@ export default function ForWhoSection() {
           </svg>
           Not for you if…
         </h3>
-        <ul className="grid gap-2">
+        <ul className="grid gap-1.5 md:gap-2">
           {[
             "You want overnight money without doing any work",
             "You won't spend 30–60 minutes a day applying what you learn",
@@ -48,7 +48,7 @@ export default function ForWhoSection() {
             <li key={reason} className="flex items-start gap-1.5">
               <svg
                 aria-hidden="true"
-                className="mt-[1.5px] size-[18px] shrink-0"
+                className="mt-[1.5px] size-3.5 md:size-[18px] shrink-0"
                 viewBox="0 0 18 18"
               >
                 <circle cx="9" cy="9" r="9" fill="#ef6c6c" />

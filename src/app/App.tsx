@@ -19,7 +19,7 @@ import StickyBuyBar from "./components/StickyBuyBar";
 
 function LandingPage() {
   const [book, setBook] = useState<Book | null>(null);
-  useLandingMotion(book !== null);
+  useLandingMotion();
 
   return (
     <>
