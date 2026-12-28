@@ -27,9 +27,9 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: corepack pnpm install --frozen-lockfile
+        run: npm ci
       - name: Build
-        run: corepack pnpm run build
+        run: npm run build
         env:
           GITHUB_PAGES: "true"
       - name: Add Pages 404 fallback
