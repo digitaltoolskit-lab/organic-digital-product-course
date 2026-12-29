@@ -1,6 +1,7 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import staticPages from "./src/content/staticPages.ts";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -26,6 +27,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      staticPages(),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),

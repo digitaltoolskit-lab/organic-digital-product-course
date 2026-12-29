@@ -1,14 +1,69 @@
 import { useEffect, useRef, useState } from "react";
 
 const sources = [
-  ["Instagram", "instagram", "#db3688", "Priya S.", "Price aur details bhejo please"],
-  ["Facebook", "facebook", "#2563dc", "Aman R.", "Demo mil sakta hai?"],
-  ["YouTube", "youtube", "#df3030", "Riya T.", "Video dekha, kaise join karun?"],
-  ["WhatsApp", "whatsapp", "#11a955", "Neha G.", "Booking available hai?"],
-  ["Google", "google", "#db7900", "Karan J.", "Near me search karke aaya"],
-  ["Google My Business", "business", "#7852cd", "Sara M.", "Aaj kitne baje open hai?"],
-  ["LinkedIn", "linkedin", "#087bb7", "Rahul K.", "Kal call kar sakte hain?"],
+  ["Instagram", "instagram", "#db3688"],
+  ["Facebook", "facebook", "#2563dc"],
+  ["YouTube", "youtube", "#df3030"],
+  ["WhatsApp", "whatsapp", "#11a955"],
+  ["Google", "google", "#db7900"],
+  ["Google My Business", "business", "#7852cd"],
+  ["LinkedIn", "linkedin", "#087bb7"],
 ];
+
+// Fictional buyer enquiries, mixed across platforms and languages.
+const buyers = [
+  ["Neha G.", "E-book ka payment link bhej do."],
+  ["Rahul K.", "Can I buy all 20 e-books together?"],
+  ["Priya S.", "₹199 mein saari PDFs milengi?"],
+  ["Aman R.", "Mujhe Instagram wali book chahiye."],
+  ["Sara M.", "How do I order the Canva templates?"],
+  ["Karan J.", "UPI se e-book le sakta hoon?"],
+  ["Riya T.", "Hinglish wali PDF kaise kharidun?"],
+  ["Dev P.", "Bundle lena hai, link milega?"],
+  ["Ananya D.", "Can I get the planner as a PDF?"],
+  ["Kabir A.", "Payment ke baad file turant milegi?"],
+  ["Meera B.", "YouTube guide ka price kya hai?"],
+  ["Arjun V.", "Please send me the e-book checkout link."],
+  ["Simran L.", "Dono languages ek hi price mein hain?"],
+  ["Rohan N.", "SEO wali book alag se milti hai?"],
+  ["Isha C.", "Can I read the PDFs on my phone?"],
+  ["Vivek H.", "Excel templates bhi lene hain."],
+  ["Aditi W.", "E-book ka sample dekh sakti hoon?"],
+  ["Nikhil F.", "Download link email pe aayega?"],
+  ["Tanya S.", "I’d like to buy the Pinterest guide."],
+  ["Aditya R.", "Mega Bundle bhi add karna hai."],
+  ["Kavya M.", "PDF print kar sakti hoon na?"],
+  ["Sahil K.", "Is the content calendar editable?"],
+  ["Pooja J.", "AI prompts ki file kitne ki hai?"],
+  ["Yash T.", "E-book ke saath bonuses milenge?"],
+  ["Diya P.", "Do the templates work in free Canva?"],
+  ["Manav D.", "Copywriting book ka link de do."],
+  ["Sneha A.", "Notion templates kaise order karun?"],
+  ["Aryan G.", "₹199 wala pack abhi le sakta hoon?"],
+  ["Naina V.", "Can I download the books again later?"],
+  ["Harsh B.", "PDF laptop pe bhi khulegi?"],
+  ["Anjali N.", "Mujhe email templates kharidne hain."],
+  ["Varun C.", "Can I pay for the bundle by card?"],
+  ["Zoya H.", "Reels hooks wali file bhi milegi?"],
+  ["Akash L.", "LinkedIn guide ka sample milega?"],
+  ["Maya F.", "I want the English e-book set."],
+  ["Pranav S.", "E-books offline padh sakta hoon?"],
+  ["Sana R.", "Printable planner ka link bhej do."],
+  ["Kunal M.", "Bundle mein kitni files hain?"],
+  ["Ira K.", "Can I get an invoice for the e-books?"],
+  ["Aarav J.", "WhatsApp guide bhi pack mein hai?"],
+  ["Shreya T.", "E-book leni hai, GPay chalega?"],
+  ["Dhruv P.", "How much is the complete PDF set?"],
+  ["Muskan D.", "Templates ka preview dikha doge?"],
+  ["Rajat A.", "Course launch wali PDF chahiye."],
+  ["Tanvi G.", "Is the 365-day planner included?"],
+  ["Sameer V.", "₹297 wala digital pack kaise loon?"],
+  ["Avni B.", "Order karun toh ZIP file milegi?"],
+  ["Mohit N.", "E-book ka latest edition hai na?"],
+  ["Alia C.", "Please add the template pack too."],
+  ["Ishaan H.", "Dono bundles ka total kitna hoga?"],
+];
+
 const order = [0, 6, 3, 1, 4, 2, 5];
 const travelMs = 2200;
 const desktopPath = (i: number) => `M4 ${20 + i * 48} C85 ${20 + i * 48} 80 164 150 164`;
@@ -36,7 +91,8 @@ export default function LeadDemo() {
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [count, setCount] = useState(12);
+  const [arrival, setArrival] = useState(0);
+  const count = 12 + (arrival % 989);
   const running = visible && !paused;
 
   useEffect(() => {
@@ -58,14 +114,13 @@ export default function LeadDemo() {
     };
   }, []);
 
-  const incoming = count >= 1000 ? 12 : count + 1;
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setCount(incoming), travelMs);
+    const timer = window.setTimeout(() => setArrival((previous) => previous + 1), travelMs);
     return () => window.clearTimeout(timer);
-  }, [running, incoming]);
+  }, [running, arrival]);
 
-  const active = order[((running ? incoming : count) - 10) % order.length];
+  const active = order[(arrival + 2 + Number(running)) % order.length];
   return (
     <div
       ref={panel}
@@ -77,8 +132,8 @@ export default function LeadDemo() {
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          aria-label={paused ? "Play lead demo" : "Pause lead demo"}
-          title={paused ? "Play lead demo" : "Pause lead demo"}
+          aria-label={paused ? "Play sale demo" : "Pause sale demo"}
+          title={paused ? "Play sale demo" : "Pause sale demo"}
           className="flex min-h-8 items-center gap-2 rounded-full bg-slate-950 px-3 font-mono text-[11px] font-bold tracking-widest text-white"
         >
           <span
@@ -90,7 +145,7 @@ export default function LeadDemo() {
         <div className="w-full text-[clamp(17px,2.3vw,25px)] leading-tight font-extrabold tracking-tight md:w-auto">
           Free platforms se{" "}
           <em className="inline-block bg-linear-to-r from-violet-600 to-emerald-600 bg-clip-text font-serif text-[1.12em] text-transparent">
-            leads aise aati hain
+            sales aise aati hain
           </em>
         </div>
       </div>
@@ -176,7 +231,7 @@ export default function LeadDemo() {
             {running && <LeadDot path={mobilePath(active) + " V88"} />}
           </svg>
           <div className="relative rounded-full bg-linear-to-br from-green-400 to-green-700 px-4 py-2 text-[11px] leading-tight font-bold text-white shadow-[0_0_0_7px_#22c55e22,0_0_0_14px_#22c55e11,0_10px_24px_#16a34a55] md:flex md:flex-col md:size-[104px] md:justify-center md:p-0 md:text-[13px]">
-            <strong className="block md:text-[15px]">ORGANIC</strong> Lead system
+            <strong className="block md:text-[15px]">ORGANIC</strong> Sales system
           </div>
         </div>
         <div className="relative rounded-[26px] border-[6px] border-[#121419] bg-white p-2 text-left shadow-[0_16px_30px_-14px_#0f172a66] md:p-3">
@@ -185,19 +240,20 @@ export default function LeadDemo() {
               key={count}
               className="lead-toast absolute -top-5 right-0 rounded-full bg-green-600 px-3 py-1 text-[11px] font-bold text-white shadow-md"
             >
-              +1 New lead
+              +1 New sale
             </span>
           )}
           <div className="mb-2 flex items-center justify-between px-1 font-extrabold">
-            Leads Inbox{" "}
+            Sales Inbox{" "}
             <span className="rounded-lg bg-green-100 px-2 py-1 text-[12px] text-green-800 tabular-nums">
               Aaj: {count.toLocaleString("en-IN")}
             </span>
           </div>
           <div className="grid gap-1.5 overflow-hidden">
             {[0, 1, 2, 3].map((offset) => {
-              const index = order[(count - 10 - offset + order.length) % order.length];
-              const [name, icon, color, person, message] = sources[index];
+              const index = order[(arrival + 2 - offset + order.length) % order.length];
+              const [name, icon, color] = sources[index];
+              const [person, message] = buyers[(arrival - offset + buyers.length) % buyers.length];
               return (
                 <div
                   key={`${count}-${offset}-${person}`}

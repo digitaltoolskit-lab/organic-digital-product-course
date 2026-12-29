@@ -1,5 +1,51 @@
 @import "tailwindcss";
 
+@layer components {
+  footer nav a {
+    padding-block: 0.55rem;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  footer nav a:hover {
+    color: #166534;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .journal-hero {
+    background:
+      linear-gradient(0deg, #f6fbf1, transparent 70%),
+      linear-gradient(#4cbb1712 1px, transparent 1px) 0 0 / 54px 54px,
+      linear-gradient(90deg, #4cbb1712 1px, transparent 1px) 0 0 / 54px 54px,
+      radial-gradient(ellipse at 75% 0%, #e4f8d3, transparent 68%), #fafff7;
+  }
+
+  .journal-art {
+    container-type: inline-size;
+    background-image: radial-gradient(#192c2818 0.8px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .journal-art::before {
+    content: "";
+    position: absolute;
+    width: 57%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffff55;
+    box-shadow: 0 0 0 5cqw #ffffff35, 0 0 0 10cqw #ffffff25;
+  }
+}
+
+main.journal h1 { font-size: clamp(1.95rem, 4vw, 3.25rem); }
+main.journal .journal-hero .text-center h1 { font-size: clamp(1.55rem, 7.6vw, 3.25rem); }
+main.journal h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); }
+main.journal h3 { font-size: 1.25rem; }
+main.journal p { line-height: 1.65; }
+main.journal .journal-text h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.24; }
+main.journal .journal-text p { line-height: 1.8; letter-spacing: normal; }
+
 /* The printer and receipt share a track. The slot is 57% of the printer width
    above its bottom edge, including when the viewport changes size. */
 #order-printer {

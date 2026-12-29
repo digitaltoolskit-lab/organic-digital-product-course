@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import useLandingMotion from "./useLandingMotion";
 import { checkoutPath } from "../Checkout";
 import Checkout from "../Checkout";
@@ -7,7 +7,7 @@ import BonusesSection from "./components/BonusesSection";
 import BundleSection from "./components/BundleSection";
 import FAQSection from "./components/FAQSection";
 import FinalCTASection from "./components/FinalCTASection";
-import FooterSection from "./components/FooterSection";
+import FooterSection, { BlogPreview } from "./components/FooterSection";
 import ForWhoSection from "./components/ForWhoSection";
 import HeroSection from "./components/HeroSection";
 import LearningSection from "./components/LearningSection";
@@ -18,6 +18,12 @@ import StickyBuyBar from "./components/StickyBuyBar";
 
 function LandingPage() {
   const [book, setBook] = useState<Book | null>(null);
+  // The browser can resolve an incoming fragment before React mounts the bundle.
+  useLayoutEffect(() => {
+    if (window.location.hash === "#bundle" && window.scrollY === 0) {
+      document.getElementById("bundle")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
   useLandingMotion();
 
   return (
@@ -35,8 +41,9 @@ function LandingPage() {
         <ForWhoSection />
         <ReceiptSection />
         <FAQSection />
+        <BlogPreview base={import.meta.env.BASE_URL} />
       </main>
-      <FooterSection />
+      <FooterSection base={import.meta.env.BASE_URL} />
       <StickyBuyBar />
       {book && <ReaderDialog key={book.id} book={book} onClose={() => setBook(null)} />}
     </>

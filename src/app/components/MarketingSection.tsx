@@ -3,7 +3,7 @@ const challenges = [
   ["🤷", "Our job is just to post", "Customers need a clear next step."],
   ["🏠", "We just started from home", "No customers yet and no ad budget."],
   ["📱", "We want to get on social media", "What should our shop post first?"],
-  ["💸", "We pay Meta for every lead", "When we pause ads, leads dry up."],
+  ["💸", "We pay Meta for every sale", "When we pause ads, sales dry up."],
   ["🧭", "We only use one or two platforms", "We miss buyers on Google and Pinterest."],
 ];
 
@@ -14,13 +14,13 @@ const approaches = [
     points: [
       "Pay for reach",
       "Traffic drops when ads stop",
-      "The cost per lead can rise",
-      "Cold leads need follow-up",
+      "The cost per sale can rise",
+      "Cold sales need follow-up",
       "Compete for ad space",
     ],
   },
   {
-    title: "Organic Lead Generation",
+    title: "Organic Sales Generation",
     icon: "🌱",
     points: [
       "Invest time and skill",
@@ -49,7 +49,7 @@ export default function MarketingSection() {
           >
             Posting Is Not Marketing —{" "}
             <span className="inline-block bg-linear-to-r from-[#b97c00] to-[#268514] bg-clip-text text-transparent">
-              Leads Are.
+              Sales Are.
             </span>
           </h2>
           <p className="mx-auto mt-2 max-w-[560px] text-[12px] text-balance text-slate-600 sm:text-[15px]">
@@ -114,7 +114,7 @@ export default function MarketingSection() {
           data-reveal
           className="mx-auto mt-4 max-w-[780px] rounded-2xl border border-dashed border-amber-400 bg-white px-4 py-3 text-center text-[12px] leading-relaxed text-balance sm:mt-6 sm:text-[14px]"
         >
-          Har lead ke liye <strong className="text-green-700">Meta Ads</strong> par paise kharch
+          Har sale ke liye <strong className="text-green-700">Meta Ads</strong> par paise kharch
           karna zaroori nahi hai. Is bundle mein step-by-step seekho ki{" "}
           <strong className="text-green-700">organic content</strong> se customers ka trust kaise
           jeetein aur enquiries kaise laayein.

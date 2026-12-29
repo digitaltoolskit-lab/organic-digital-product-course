@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import useLocalOrder from "./checkout/useLocalOrder";
+import { money } from "./checkout/cart";
 import BrandLogo from "./BrandLogo";
+import { guide, products } from "./data/products";
 
 export const checkoutPath = "/checkout";
 export const checkoutHref = `${import.meta.env.BASE_URL}checkout`;
 export const guideHref = import.meta.env.BASE_URL;
-export const offerPrice = 199;
+export const offerPrice = guide.pricePaise / 100;
 function Icon({
   type,
   className = "size-5",
@@ -35,7 +38,7 @@ function Icon({
   );
 }
 
-const extras = [
+const offers = [
   {
     id: "products",
     name: "60+ Digital Products Mega Bundle",
@@ -49,31 +52,31 @@ const extras = [
       "Lifetime access",
       "Free future updates",
     ],
-    price: 297,
+    price: products.find((item) => item.legacyId === "products")!.pricePaise / 100,
   },
   {
     id: "database",
     name: "PAN India Database Bundle",
     short: "PAN India Database",
-    detail: "Business and consumer data for lead generation across India.",
+    detail: "Business and consumer data for sales generation across India.",
     features: [
       "Companies, shops and startups",
       "Professional contacts",
       "Phone numbers and emails",
       "Business and consumer addresses",
     ],
-    price: 299,
+    price: products.find((item) => item.legacyId === "database")!.pricePaise / 100,
   },
 ];
 const fields = [
   { id: "name", label: "Full name", type: "text", placeholder: "Your name" },
-  { id: "phone", label: "Phone", type: "tel", placeholder: "+91 00000 00000" },
+  { id: "phone", label: "Phone", type: "tel", placeholder: "00000 00000" },
   { id: "email", label: "Email address", type: "email", placeholder: "you@example.com" },
-];
+] as const;
 
 const ebookValue = 6280;
 
-function ExtraArt({ item }: { item: (typeof extras)[number] }) {
+function ExtraArt({ item }: { item: (typeof offers)[number] }) {
   const preview = useRef<HTMLDialogElement>(null);
   const src = `${guideHref}extra-${item.id}.webp`;
   return (
@@ -116,10 +119,12 @@ function ExtraArt({ item }: { item: (typeof extras)[number] }) {
     </>
   );
 }
-function PaymentPreview() {
+type LocalOrder = ReturnType<typeof useLocalOrder>;
+function PaymentPreview({ local }: { local?: LocalOrder }) {
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
   function checkCoupon() {
+    if (local) return void local.apply(code);
     setMessage(
       code.trim()
         ? "Coupons aren’t enabled in this preview. Your total hasn’t changed."
@@ -152,6 +157,7 @@ function PaymentPreview() {
             aria-label="Coupon code"
             placeholder="Coupon code"
             value={code}
+            disabled={!!local && (local.locked || !!local.coupon || local.phase !== "ready")}
             maxLength={64}
             onChange={(event) => {
               setCode(event.target.value);
@@ -167,14 +173,15 @@ function PaymentPreview() {
           />
           <button
             type="button"
+            disabled={!!local && (local.locked || local.phase !== "ready")}
             onClick={checkCoupon}
             className="rounded-lg bg-[#10243d] px-4 font-bold text-white hover:bg-[#1c385c]"
           >
-            Apply
+            {local?.coupon ? "Remove" : "Apply"}
           </button>
         </div>
         <p role="status" className="mb-3 text-[12px] text-slate-600 empty:hidden">
-          {message}
+          {local?.feedback ?? message}
         </p>
       </details>
       <div className="mb-2 flex items-center justify-between">
@@ -215,12 +222,43 @@ function PaymentPreview() {
 const bundle = { id: "bundle", short: "Digital Product Selling Master Guide", price: offerPrice };
 
 export default function Checkout() {
-  const [quantities, setQuantities] = useState<Record<string, number>>({ bundle: 1 });
+  if (
+    import.meta.env.MODE === "checkout-local" &&
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+  )
+    return <ConnectedCheckout />;
+  return <CheckoutView />;
+}
+function ConnectedCheckout() {
+  const local = useLocalOrder();
+  return <CheckoutView local={local} />;
+}
+function CheckoutView({ local }: { local?: LocalOrder }) {
+  const [preview, setQuantities] = useState<Record<string, number>>({ bundle: 1 });
+  const quantities: Record<string, number> = local
+    ? Object.fromEntries(
+        products.map((p) => [p.legacyId, local.lines.find((l) => l.id === p.id)?.quantity ?? 0]),
+      )
+    : preview;
   const review = useRef<HTMLDialogElement>(null);
-  const items = [bundle, ...extras].filter((item) => quantities[item.id] > 0);
-  const total = items.reduce((sum, item) => sum + item.price * quantities[item.id], 0);
+  const priceOf = (legacy: string, fallback: number) => {
+    const id = products.find((p) => p.legacyId === legacy)?.id;
+    const value = local?.catalogue.find((p) => p.id === id)?.pricePaise;
+    return value === undefined ? fallback : value / 100;
+  };
+  const extras = offers.map((p) => ({ ...p, price: priceOf(p.id, p.price) }));
+  const items = [{ ...bundle, price: priceOf("bundle", bundle.price) }, ...extras].filter(
+    (i) => quantities[i.id] > 0,
+  );
+  const total = local
+    ? local.total
+    : money(
+        items.reduce((sum, item) => sum + Math.round(item.price * 100) * quantities[item.id], 0),
+      );
+  const retry = local?.phase === "failed" || local?.phase === "expired";
   const itemCount = items.reduce((sum, item) => sum + quantities[item.id], 0);
   function changeQuantity(id: string, delta: number) {
+    if (local) return local.select(id, delta > 0);
     setQuantities((current) => ({
       ...current,
       [id]: Math.max(id === bundle.id ? 1 : 0, (current[id] ?? 0) + delta),
@@ -250,8 +288,19 @@ export default function Checkout() {
         <dt>
           You save<span className="sr-only"> on the main bundle</span>
         </dt>
-        <dd>₹{((ebookValue - offerPrice) * quantities.bundle).toLocaleString("en-IN")}</dd>
+        <dd>
+          ₹
+          {((ebookValue - priceOf("bundle", offerPrice)) * quantities.bundle).toLocaleString(
+            "en-IN",
+          )}
+        </dd>
       </div>
+      {local?.quoted?.discount ? (
+        <div className="flex justify-between">
+          <dt>Discount</dt>
+          <dd>−{money(local.quoted.discount)}</dd>
+        </div>
+      ) : null}
       {items.map(({ id, short, price }) => (
         <div key={id} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
           <dt className="text-[13px] font-semibold text-slate-900">{short}</dt>
@@ -265,7 +314,7 @@ export default function Checkout() {
               <div className="flex items-center rounded-lg border border-slate-200 bg-white font-bold text-green-800">
                 <button
                   type="button"
-                  disabled={id === bundle.id && quantities[id] === 1}
+                  disabled={local?.locked || (id === bundle.id && quantities[id] === 1)}
                   aria-label={`Decrease quantity of ${short}`}
                   onClick={() => changeQuantity(id, -1)}
                   className="size-9 rounded-l-lg text-lg hover:bg-green-50 disabled:cursor-not-allowed disabled:text-slate-300"
@@ -277,6 +326,7 @@ export default function Checkout() {
                 </span>
                 <button
                   type="button"
+                  disabled={!!local}
                   aria-label={`Increase quantity of ${short}`}
                   onClick={() => changeQuantity(id, 1)}
                   className="size-9 rounded-r-lg text-lg hover:bg-green-50"
@@ -307,7 +357,7 @@ export default function Checkout() {
           aria-atomic="true"
           className="font-sans text-[26px] leading-none font-extrabold tracking-tight"
         >
-          ₹{total}
+          {total}
         </dd>
       </div>
     </dl>
@@ -318,7 +368,7 @@ export default function Checkout() {
       <header className="border-b border-black/5 bg-white">
         <div className="mx-auto flex max-w-[1080px] items-center justify-between px-4 py-1.5 sm:px-6 sm:py-3">
           <a href={guideHref} aria-label="Pro Tools Kit home">
-            <BrandLogo className="w-28 sm:w-36" />
+            <BrandLogo className="w-24 sm:w-32" />
           </a>
           <a
             href={guideHref}
@@ -337,8 +387,11 @@ export default function Checkout() {
         </div>
         <form
           autoComplete="off"
+          noValidate={!!local}
           onSubmit={(event) => {
             event.preventDefault();
+            if (local && retry) return local.retry();
+            if (local && !local.review(event.currentTarget)) return;
             review.current?.showModal();
           }}
           className="grid items-start gap-3 md:grid-cols-[1.25fr_1fr] lg:gap-6"
@@ -352,7 +405,7 @@ export default function Checkout() {
                 Delivery details
               </legend>
               <p className="mt-1 text-[12px] text-slate-600">
-                Use sample details. Nothing is sent or saved.
+                {local?.note ?? "Use sample details. Nothing is sent or saved."}
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
                 {fields.map((field) => (
@@ -361,18 +414,43 @@ export default function Checkout() {
                     className={`min-w-0 text-[12px] font-semibold sm:text-[13px] ${field.id === "email" ? "col-span-2" : ""}`}
                   >
                     {field.label}{" "}
-                    <span aria-hidden="true" className="text-red-600">
-                      *
+                    {(!local || field.id !== "phone") && (
+                      <span aria-hidden="true" className="text-red-600">
+                        *
+                      </span>
+                    )}
+                    <span className="mt-1 flex h-11 items-center rounded-xl border border-slate-200 bg-slate-50/60 focus-within:border-green-600 focus-within:ring-2 focus-within:ring-green-100">
+                      {field.id === "phone" && (
+                        <span className="shrink-0 select-none border-r border-slate-200 px-1.5 text-[13px] text-slate-800 sm:px-2.5">
+                          +91
+                        </span>
+                      )}
+                      <input
+                        type={field.type}
+                        required={!local || field.id !== "phone"}
+                        defaultValue={local?.fixture[field.id]}
+                        disabled={local?.locked}
+                        aria-invalid={!!local?.errors[field.id]}
+                        aria-describedby={local ? "error-" + field.id : undefined}
+                        id={`checkout-${field.id}`}
+                        pattern={field.id === "phone" ? "[6-9][0-9]{9}" : field.id === "email" ? undefined : ".*\\S.*"}
+                        inputMode={field.id === "phone" ? "numeric" : undefined}
+                        autoComplete={field.id === "phone" ? "tel-national" : undefined}
+                        onInput={field.id === "phone" ? (event) => {
+                          const input = event.currentTarget;
+                          const digits = input.value.replace(/\D/g, "");
+                          input.value = digits.replace(/^91(?=\d{10}$)/, "").slice(0, 10);
+                        } : undefined}
+                        maxLength={field.id === "phone" ? 30 : 160}
+                        placeholder={field.placeholder}
+                        className={`h-full w-full min-w-0 bg-transparent text-[16px] font-normal text-slate-950 placeholder:text-[13px] placeholder:text-slate-400 focus:outline-none ${field.id === "phone" ? "px-1 tracking-tight sm:px-2.5" : "px-2.5"}`}
+                      />
                     </span>
-                    <input
-                      type={field.type}
-                      required
-                      id={`checkout-${field.id}`}
-                      pattern={field.id === "email" ? undefined : ".*\\S.*"}
-                      maxLength={field.id === "phone" ? 30 : 160}
-                      placeholder={field.placeholder}
-                      className="mt-1 block h-11 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/60 px-2.5 text-[16px] font-normal text-slate-950 placeholder:text-[13px] placeholder:text-slate-400 focus:border-green-600 focus:ring-2 focus:ring-green-100 focus:outline-none"
-                    />
+                    {local && (
+                      <span role="alert" className="block text-red-700" id={"error-" + field.id}>
+                        {local.errors[field.id]}
+                      </span>
+                    )}
                   </label>
                 ))}
               </div>
@@ -387,8 +465,16 @@ export default function Checkout() {
               </legend>
               {extras.map((item) => {
                 const checked = quantities[item.id] > 0;
+                const product = products.find((p) => p.legacyId === item.id)!;
+                const unavailable = !product.purchasable || !local?.available(product.id);
+                const disabled = !!local && (local.locked || unavailable);
                 const toggle = () =>
-                  setQuantities((current) => ({ ...current, [item.id]: current[item.id] ? 0 : 1 }));
+                  local
+                    ? local.select(item.id, !checked)
+                    : setQuantities((current) => ({
+                        ...current,
+                        [item.id]: current[item.id] ? 0 : 1,
+                      }));
                 return (
                   <div
                     key={item.id}
@@ -399,6 +485,7 @@ export default function Checkout() {
                       <label className="grid min-w-0 flex-1 cursor-pointer grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1 lg:flex">
                         <input
                           type="checkbox"
+                          disabled={disabled}
                           checked={checked}
                           onChange={toggle}
                           aria-labelledby={item.id + "-title"}
@@ -465,11 +552,14 @@ export default function Checkout() {
                     )}
                     <button
                       type="button"
+                      disabled={disabled}
                       onClick={toggle}
                       aria-label={`${checked ? "Remove" : "Add"} ${item.name} ${checked ? "from" : "to"} order`}
                       className={`flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-2 text-[12px] font-bold transition-colors sm:text-[13px] ${checked ? "border border-green-300 bg-white text-green-800 hover:bg-green-100" : "bg-[#10243d] text-white hover:bg-[#1c385c]"}`}
                     >
-                      {checked ? (
+                      {local && unavailable ? (
+                        "Currently unavailable"
+                      ) : checked ? (
                         <>
                           <Icon type="check" className="size-4" />
                           Added · Remove from order
@@ -522,13 +612,28 @@ export default function Checkout() {
               </div>
             </div>
             {breakdown}
-            <PaymentPreview />
+            <PaymentPreview local={local} />
+            {local && (
+              <div role="status" className="scroll-my-24 text-sm font-semibold text-green-900">
+                {local.message}
+                {local.order && (
+                  <button
+                    type="button"
+                    className="block min-h-11 underline"
+                    onClick={local.restart}
+                  >
+                    {local.again}
+                  </button>
+                )}
+              </div>
+            )}
             <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:bg-white max-md:px-3 max-md:pt-2 max-md:pb-[max(8px,env(safe-area-inset-bottom))] max-md:shadow-[0_-4px_20px_#162b4214]">
               <button
                 type="submit"
+                disabled={!!local && local.phase !== "ready" && !retry}
                 className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-b from-green-600 to-green-800 px-3 font-sans text-[16px] font-bold text-white shadow-[0_8px_18px_-8px_#16a34a99] transition hover:brightness-110 active:scale-[.99] md:mt-5"
               >
-                Review order · ₹{total}
+                {local?.action ?? "Review order"} · {total}
                 <Icon type="arrow" className="size-5" />
               </button>
             </div>
@@ -560,8 +665,25 @@ export default function Checkout() {
           </div>
           {breakdown}
           <p className="my-4 rounded-xl bg-green-50 p-3 text-[13px] text-green-950">
-            This is a checkout preview. No order has been placed and you haven’t been charged.
+            {local
+              ? local.message || local.note
+              : "This is a checkout preview. No order has been placed and you haven’t been charged."}
           </p>
+          {local && !local.order && (
+            <button
+              type="button"
+              disabled={local.phase !== "ready" && !retry}
+              className="mb-2 min-h-11 w-full rounded-xl bg-green-700 font-bold text-white disabled:opacity-60"
+              onClick={() => {
+                if (retry) {
+                  review.current?.close();
+                  local.retry();
+                } else void local.create();
+              }}
+            >
+              {local.phase === "ready" ? local.confirm : local.action} · {total}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => review.current?.close()}

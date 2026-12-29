@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "protoolskit-local",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./.tmp-checkout",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [{"binding":"DB","database_name":"protoolskit-db","migrations_dir":"migrations","remote":false}],
+  "r2_buckets": [{"binding":"PRODUCTS","bucket_name":"protoolskit-products","remote":false}]
+}

@@ -1,7 +1,8 @@
 {
-  "description": "Explore a digital product selling guide with ebook bundles, testimonials, FAQs, and a low-cost offer to help aspiring sellers grow organically without paid ads.",
+  "title": "Digital Product Selling Master Guide | Pro Tools Kit",
+  "description": "Explore 20 e-books, 30 bonuses and free step-by-step guides to creating digital products and reaching buyers organically with Pro Tools Kit.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
